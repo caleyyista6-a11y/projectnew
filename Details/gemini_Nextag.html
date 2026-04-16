@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXTAG | Luxury Purses & Wallets</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --accent-gold: #d4af37;
+            --deep-black: #1a1a1a;
+            --soft-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; background: #f8f9fa; }
+
+        /* --- 1. Splash Screen --- */
+        #splash-screen {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: var(--deep-black);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: opacity 0.8s ease;
+        }
+        .loader-logo { font-size: 3rem; font-weight: 800; letter-spacing: 5px; animation: pulse 1.5s infinite; }
+
+        /* --- 2. Glassmorphism Nav --- */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: 0.3s;
+        }
+
+        /* --- 3. Bento Grid & Cards --- */
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-gap: 20px;
+            padding: 20px 0;
+        }
+        .bento-item {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--soft-shadow);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .bento-item:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            border-color: var(--accent-gold);
+        }
+        .item-large { grid-column: span 2; grid-row: span 2; }
+
+        /* --- 4. Product Cards (Neumorphism) --- */
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+            margin-bottom: 30px;
+        }
+
+        /* --- 5. Micro-interactions --- */
+        .btn-luxury {
+            background: var(--deep-black);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 30px;
+            transition: all 0.3s;
+        }
+        .btn-luxury:hover {
+            background: var(--accent-gold);
+            letter-spacing: 1px;
+            color: black;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="loader-logo">NEXTAG</div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">NEXTAG.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#brands">Brands</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#compare">Compare</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="py-5 bg-white">
+        <div class="container text-center py-5">
+            <h1 class="display-3 fw-bold" data-aos="fade-up">Elite Elegance in Every Fold.</h1>
+            <p class="lead" data-aos="fade-up" data-aos-delay="200">Discover the world's finest collection of luxury purses and wallets.</p>
+            <a href="#brands" class="btn btn-luxury mt-3" data-aos="zoom-in">Explore Collection</a>
+        </div>
+    </header>
+
+    <section id="brands" class="container py-5">
+        <h2 class="text-center mb-5 fw-bold" data-aos="fade-right">Curated Brands</h2>
+        <div class="bento-container">
+            <div class="bento-item item-large text-center" onclick="filterProducts('all')" data-aos="fade-up">
+                <i class="fa-solid fa-gem fa-3x mb-3 text-warning"></i>
+                <h3>All Collections</h3>
+                <p>Browse our entire inventory</p>
+            </div>
+            <div class="bento-item" onclick="filterProducts('LV')" data-aos="fade-left">
+                <h4>Louis Vuitton</h4>
+                <small>The Signature Collection</small>
+            </div>
+            <div class="bento-item" onclick="filterProducts('Gucci')" data-aos="fade-left" data-aos-delay="100">
+                <h4>Gucci</h4>
+                <small>Italian Craftsmanship</small>
+            </div>
+            <div class="bento-item" onclick="filterProducts('Prada')" data-aos="fade-left" data-aos-delay="200">
+                <h4>Prada</h4>
+                <small>Modern Minimalism</small>
+            </div>
+            <div class="bento-item" onclick="filterProducts('Hermes')" data-aos="fade-left" data-aos-delay="300">
+                <h4>Hermès</h4>
+                <small>Timeless Luxury</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row" id="product-list">
+            </div>
+    </section>
+
+    <section id="contact" class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 bento-item" data-aos="flip-up">
+                <h2 class="fw-bold mb-4">Get In Touch</h2>
+                <p><i class="fa-solid fa-location-dot me-2"></i> 123 Luxury Lane, Fashion District, NY</p>
+                <form id="contactForm">
+                    <input type="email" id="userEmail" class="form-control mb-3" placeholder="Enter your email" required>
+                    <textarea class="form-control mb-3" placeholder="How can we help?" rows="4"></textarea>
+                    <button type="submit" class="btn btn-luxury w-100">Send Inquiry</button>
+                </form>
+                <div class="mt-4">
+                    <a href="mailto:info@nextag.com" class="text-dark"><i class="fa-solid fa-envelope me-2"></i> info@nextag.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="compareToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-dark text-white">
+                <strong class="me-auto">Product Comparison</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="compareBody">
+                Select products to compare...
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-4.0.0-beta.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // 1. Initialize AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // 2. Splash Screen Logic
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('splash-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('splash-screen').style.display = 'none';
+                }, 800);
+            }, 2000);
+        });
+
+        // 3. Product Data
+        const products = [
+            { id: 1, brand: 'LV', name: 'Neverfull MM', price: '$1,500', img: 'https://via.placeholder.com/300x200', desc: 'Monogram canvas elegance.' },
+            { id: 2, brand: 'Gucci', name: 'Marmont Wallet', price: '$650', img: 'https://via.placeholder.com/300x200', desc: 'Double G hardware finish.' },
+            { id: 3, brand: 'Prada', name: 'Saffiano Lux', price: '$2,200', img: 'https://via.placeholder.com/300x200', desc: 'Cross-hatch leather texture.' },
+            { id: 4, brand: 'LV', name: 'Zippy Wallet', price: '$900', img: 'https://via.placeholder.com/300x200', desc: 'Highly functional zip design.' }
+        ];
+
+        let compareList = [];
+
+        // 4. Render Products
+        function renderProducts(brandFilter = 'all') {
+            const container = $('#product-list');
+            container.empty();
+            
+            const filtered = brandFilter === 'all' ? products : products.filter(p => p.brand === brandFilter);
+
+            filtered.forEach(p => {
+                container.append(`
+                    <div class="col-md-4" data-aos="fade-up">
+                        <div class="card product-card p-3 text-center">
+                            <img src="${p.img}" class="img-fluid rounded mb-3" alt="${p.name}">
+                            <span class="badge bg-secondary mb-2 w-25 mx-auto">${p.brand}</span>
+                            <h5>${p.name}</h5>
+                            <p class="text-muted small">${p.desc}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <strong>${p.price}</strong>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-dark" onclick="addToCompare(${p.id})"><i class="fa-solid fa-plus"></i> Compare</button>
+                                    <a href="#" class="btn btn-sm btn-dark">View Doc</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+        }
+
+        // 5. Comparison Logic (jQuery)
+        window.addToCompare = function(id) {
+            const product = products.find(p => p.id === id);
+            if(!compareList.find(p => p.id === id)) {
+                compareList.push(product);
+            }
+            
+            let html = compareList.map(p => `<div>• ${p.name} (${p.brand})</div>`).join('');
+            $('#compareBody').html(html + `<hr><button class="btn btn-sm btn-gold w-100" onclick="clearCompare()">Clear</button>`);
+            
+            const toast = new bootstrap.Toast(document.getElementById('compareToast'));
+            toast.show();
+        };
+
+        window.clearCompare = function() {
+            compareList = [];
+            $('#compareBody').text('Select products to compare...');
+        };
+
+        window.filterProducts = function(brand) {
+            renderProducts(brand);
+            // Smooth scroll to products
+            $('html, body').animate({ scrollTop: $("#product-list").offset().top - 100 }, 500);
+        };
+
+        // 6. Regex Validation & Local Mail Client
+        $('#contactForm').on('submit', function(e) {
+            e.preventDefault();
+            const email = $('#userEmail').val();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (emailRegex.test(email)) {
+                alert('Success! Opening your email client...');
+                window.location.href = `mailto:info@nextag.com?subject=Inquiry from ${email}`;
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+
+        // Initial Load
+        renderProducts();
+    </script>
+</body>
+</html>

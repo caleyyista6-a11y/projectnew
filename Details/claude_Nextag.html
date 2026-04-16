@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXTAG — Luxury Purses &amp; Wallets</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <!-- Google Fonts: Cormorant Garamond + Jost -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Jost+Condensed:wght@400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --ivory:      #f9f5ef;
+      --cream:      #f2ece0;
+      --parchment:  #e8dccb;
+      --mahogany:   #3d1f0f;
+      --espresso:   #5c3317;
+      --caramel:    #8b5e3c;
+      --gold:       #b8914a;
+      --gold-lt:    #d4ab6a;
+      --champagne:  #f0d89a;
+      --muted:      #9a8472;
+      --border:     #ddd0be;
+      --surface:    #ffffff;
+      --text:       #2a1a0e;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'Jost', sans-serif;
+      --font-cond:    'Jost Condensed', sans-serif;
+
+      --nav-h: 76px;
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-card: 0 4px 28px rgba(61,31,15,0.08);
+      --shadow-hover: 0 16px 48px rgba(61,31,15,0.15);
+      --transition: 0.28s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--champagne); color: var(--mahogany); }
+
+    /* ============================================================
+       SPLASH SCREEN
+    ============================================================ */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--mahogany);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+    #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .splash-mark {
+      width: 72px; height: 72px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      animation: splashPop .9s .2s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    .splash-mark i { font-size: 1.6rem; color: var(--gold); }
+
+    .splash-logo-txt {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      color: var(--ivory);
+      opacity: 0;
+      animation: splashRise .9s .45s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    .splash-logo-txt span { color: var(--gold); }
+
+    .splash-sub {
+      font-family: var(--font-cond);
+      font-size: .68rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: splashRise .8s .7s forwards;
+    }
+
+    .splash-line {
+      width: 120px; height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: lineGrow 1.2s .6s ease forwards;
+      opacity: .6;
+    }
+
+    @keyframes splashPop  { from{opacity:0;transform:scale(.7)} to{opacity:1;transform:scale(1)} }
+    @keyframes splashRise { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes lineGrow   { to{transform:scaleX(1)} }
+
+    /* ============================================================
+       GLASSMORPHISM NAVBAR
+    ============================================================ */
+    #mainNav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: var(--nav-h);
+      background: rgba(249,245,239,0.82);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition), background var(--transition);
+    }
+    #mainNav.scrolled { box-shadow: 0 4px 24px rgba(61,31,15,0.10); }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.65rem; font-weight: 700;
+      letter-spacing: .18em;
+      color: var(--mahogany) !important;
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--gold); }
+
+    .navbar-nav .nav-link {
+      font-family: var(--font-cond);
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted) !important;
+      padding: .35rem .85rem !important;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active { color: var(--mahogany) !important; background: var(--cream); }
+
+    .nav-cta {
+      background: var(--mahogany) !important;
+      color: var(--ivory) !important;
+      padding: .4rem 1.2rem !important;
+      border-radius: 99px !important;
+    }
+    .nav-cta:hover { background: var(--espresso) !important; color: var(--champagne) !important; }
+
+    .navbar-toggler { border: 1px solid var(--border); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #home {
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+
+    /* Diagonal split background */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(115deg, var(--ivory) 58%, var(--parchment) 58%);
+    }
+    /* Grain texture overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+      opacity: .5; pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-cond);
+      font-size: .68rem; font-weight: 600;
+      letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold);
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 32px; height: 1px; background: var(--gold);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      color: var(--mahogany);
+    }
+    .hero-headline em { font-style: italic; font-weight: 600; color: var(--espresso); }
+
+    .hero-sub {
+      font-size: .95rem; font-weight: 300;
+      color: var(--caramel);
+      max-width: 420px;
+      margin: 22px 0 36px;
+      line-height: 1.85;
+    }
+
+    .btn-primary-nx {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--mahogany); color: var(--ivory);
+      font-family: var(--font-cond); font-size: .75rem;
+      font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      padding: 15px 32px; border-radius: 99px;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow: 0 4px 20px rgba(61,31,15,0.25);
+    }
+    .btn-primary-nx:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 32px rgba(61,31,15,0.3);
+      background: var(--espresso); color: var(--champagne);
+    }
+
+    .btn-outline-nx {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--mahogany);
+      font-family: var(--font-cond); font-size: .75rem;
+      font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      padding: 14px 28px; border-radius: 99px;
+      border: 1.5px solid var(--border); cursor: pointer; text-decoration: none;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .btn-outline-nx:hover {
+      transform: translateY(-3px);
+      border-color: var(--mahogany);
+      background: var(--cream); color: var(--mahogany);
+    }
+
+    /* Hero image collage */
+    .hero-collage { position: relative; height: 520px; }
+    .hc-main {
+      position: absolute; right: 0; top: 20px;
+      width: 72%; height: 420px;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      box-shadow: var(--shadow-hover);
+    }
+    .hc-accent {
+      position: absolute; left: 0; bottom: 0;
+      width: 48%; height: 260px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      box-shadow: var(--shadow-hover);
+      border: 5px solid var(--ivory);
+    }
+    .hc-badge {
+      position: absolute; right: 10px; bottom: 40px;
+      background: var(--mahogany);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(61,31,15,0.3);
+    }
+    .hc-badge-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--champagne); display: block; line-height: 1;
+    }
+    .hc-badge-lbl { font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+
+    /* ============================================================
+       SECTION UTILITIES
+    ============================================================ */
+    section { padding: 96px 0; }
+    .section-bg-cream { background: var(--cream); }
+    .section-bg-dark  { background: var(--mahogany); }
+    .section-bg-parch { background: var(--parchment); }
+
+    .eyebrow {
+      font-family: var(--font-cond); font-size: .68rem; font-weight: 600;
+      letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400; letter-spacing: -.01em;
+      color: var(--mahogany); line-height: 1.1;
+    }
+    .section-title-light { color: var(--ivory); }
+
+    .title-rule {
+      display: flex; align-items: center; gap: 14px;
+      margin: 14px 0 28px;
+    }
+    .title-rule::before, .title-rule::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .title-rule-dark::before, .title-rule-dark::after { background: rgba(255,255,255,0.12); }
+    .rule-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       BRAND FILTER TABS
+    ============================================================ */
+    #catalog { background: var(--ivory); }
+
+    .brand-filter-wrap {
+      display: flex; flex-wrap: wrap;
+      gap: 10px; justify-content: center;
+      margin-bottom: 48px;
+    }
+    .brand-btn {
+      font-family: var(--font-cond);
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      padding: 9px 22px; border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: transparent; color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .brand-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .brand-btn.active {
+      background: var(--mahogany); color: var(--champagne);
+      border-color: var(--mahogany);
+      box-shadow: 0 4px 16px rgba(61,31,15,0.2);
+    }
+
+    /* ============================================================
+       PRODUCT CARDS (Glassmorphism soft-shadow)
+    ============================================================ */
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: var(--shadow-card);
+      height: 100%;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-card-img-wrap { overflow: hidden; position: relative; }
+    .product-card-img {
+      width: 100%; height: 240px; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .product-card:hover .product-card-img { transform: scale(1.06); }
+
+    .product-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--mahogany); color: var(--champagne);
+      font-family: var(--font-cond); font-size: .6rem;
+      font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 4px;
+    }
+    .badge-new  { background: var(--gold); color: var(--mahogany); }
+    .badge-sale { background: #c0392b; color: #fff; }
+
+    .compare-check {
+      position: absolute; top: 14px; right: 14px;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(249,245,239,0.9);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: .8rem; color: var(--muted);
+    }
+    .compare-check.checked {
+      background: var(--mahogany); color: var(--champagne);
+      border-color: var(--mahogany);
+    }
+    .compare-check:hover { border-color: var(--mahogany); color: var(--mahogany); }
+
+    .product-card-body { padding: 20px; }
+    .product-brand {
+      font-family: var(--font-cond); font-size: .62rem;
+      font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--mahogany); line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .product-summary {
+      font-size: .8rem; color: var(--muted);
+      line-height: 1.7; margin-bottom: 14px;
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--espresso);
+    }
+    .product-price-old {
+      font-size: .85rem; color: var(--muted);
+      text-decoration: line-through; margin-left: 6px;
+    }
+    .product-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .72rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 14px; padding-top: 12px;
+    }
+    .product-stars { color: var(--gold); font-size: .7rem; }
+
+    .product-actions {
+      display: flex; gap: 8px; margin-top: 14px;
+    }
+    .btn-card-main {
+      flex: 1; background: var(--mahogany); color: var(--ivory);
+      font-family: var(--font-cond); font-size: .7rem;
+      font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      border: none; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-card-main:hover { background: var(--espresso); }
+
+    .btn-card-dl {
+      background: var(--cream); color: var(--mahogany);
+      font-family: var(--font-cond); font-size: .7rem;
+      font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+      transition: all var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-card-dl:hover { background: var(--parchment); border-color: var(--mahogany); color: var(--mahogany); }
+
+    /* Hidden for filter */
+    .product-item { transition: opacity .35s, transform .35s; }
+    .product-item.hidden { display: none !important; }
+
+    /* ============================================================
+       BENTO GRID — COLLECTIONS GALLERY
+    ============================================================ */
+    #collections { background: var(--parchment); }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 200px;
+      gap: 14px;
+    }
+    .bc { border-radius: var(--radius-md); overflow: hidden; position: relative; cursor: pointer; }
+    .bc img { width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+    .bc:hover img { transform: scale(1.07); }
+    .bc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(61,31,15,.75) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 18px;
+      transition: opacity .3s;
+    }
+    .bc-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 600;
+      color: #fff; line-height: 1.2;
+    }
+    .bc-sub { font-size: .68rem; color: rgba(255,255,255,.65); letter-spacing: .08em; margin-top: 3px; }
+
+    .bc-1 { grid-column: span 5; grid-row: span 2; }
+    .bc-2 { grid-column: span 4; grid-row: span 2; }
+    .bc-3 { grid-column: span 3; }
+    .bc-4 { grid-column: span 3; }
+    .bc-5 { grid-column: span 4; }
+    .bc-6 { grid-column: span 8; }
+    .bc-label-lg { font-size: 1.5rem; }
+
+    @media (max-width:991px) {
+      .bc-1,.bc-2,.bc-3,.bc-4,.bc-5,.bc-6 { grid-column: span 12; }
+      .bento-grid { grid-auto-rows: 180px; }
+    }
+
+    /* ============================================================
+       COMPARE PANEL
+    ============================================================ */
+    #compareBar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--mahogany);
+      border-top: 2px solid var(--gold);
+      padding: 14px 0;
+      z-index: 800;
+      transform: translateY(100%);
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+    }
+    #compareBar.visible { transform: translateY(0); }
+    .compare-items { display: flex; gap: 16px; align-items: center; }
+    .compare-slot {
+      background: rgba(255,255,255,.06);
+      border: 1.5px dashed rgba(255,255,255,.2);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px; min-width: 160px;
+      font-size: .75rem; color: rgba(255,255,255,.4);
+      font-family: var(--font-cond); letter-spacing: .08em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .compare-slot.filled { border-style: solid; border-color: var(--gold); color: var(--champagne); }
+    .compare-slot .remove-compare { margin-left: auto; cursor: pointer; color: var(--muted); font-size: .8rem; }
+    .compare-count {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 600;
+      color: var(--champagne); margin-right: 4px;
+    }
+
+    /* ============================================================
+       COMPARE MODAL
+    ============================================================ */
+    #compareModal .modal-content {
+      background: var(--ivory); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    #compareModal .modal-header {
+      background: var(--mahogany); border-bottom: none;
+      padding: 20px 28px;
+    }
+    #compareModal .modal-title {
+      font-family: var(--font-display); font-size: 1.5rem;
+      color: var(--ivory); font-weight: 400;
+    }
+    #compareModal .btn-close { filter: invert(1); }
+    #compareModal .modal-body { padding: 28px; }
+
+    .compare-table { width: 100%; }
+    .compare-table th {
+      font-family: var(--font-display); font-size: 1.05rem;
+      color: var(--mahogany); font-weight: 600;
+      padding: 12px 16px;
+      background: var(--cream); border-bottom: 2px solid var(--gold);
+    }
+    .compare-table td {
+      padding: 10px 16px; font-size: .83rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .compare-table tr:hover td { background: var(--cream); }
+    .compare-table .row-label {
+      font-family: var(--font-cond); font-size: .68rem;
+      font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); width: 120px;
+    }
+
+    /* ============================================================
+       FEATURES STRIP
+    ============================================================ */
+    #features { background: var(--mahogany); }
+    .feature-pill {
+      display: flex; align-items: flex-start; gap: 18px;
+      padding: 28px; border-radius: var(--radius-md);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      height: 100%;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .feature-pill:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(184,145,74,.3);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: rgba(184,145,74,.12);
+      border: 1px solid rgba(184,145,74,.25);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.1rem;
+    }
+    .feature-title {
+      font-family: var(--font-display); font-size: 1.1rem;
+      font-weight: 600; color: var(--ivory); margin-bottom: 6px;
+    }
+    .feature-desc { font-size: .82rem; color: var(--muted); line-height: 1.7; }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact { background: var(--ivory); }
+
+    .contact-info-card {
+      background: var(--mahogany);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      height: 100%;
+    }
+    .contact-info-card h3 {
+      font-family: var(--font-display); font-size: 2rem;
+      font-weight: 400; color: var(--ivory); margin-bottom: 6px;
+    }
+    .contact-info-card p { font-size: .85rem; color: var(--muted); margin-bottom: 28px; }
+    .ci-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .ci-item:last-child { border-bottom: none; }
+    .ci-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: rgba(184,145,74,.12);
+      border: 1px solid rgba(184,145,74,.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: .9rem;
+    }
+    .ci-label {
+      font-family: var(--font-cond); font-size: .62rem;
+      font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 3px;
+    }
+    .ci-value { font-size: .85rem; color: var(--ivory); line-height: 1.6; }
+    .ci-value a { color: var(--gold); text-decoration: none; transition: color var(--transition); }
+    .ci-value a:hover { color: var(--champagne); }
+
+    /* CONTACT FORM */
+    .contact-form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-form-card h4 {
+      font-family: var(--font-display); font-size: 1.7rem;
+      font-weight: 400; color: var(--mahogany); margin-bottom: 6px;
+    }
+    .contact-form-card p { font-size: .82rem; color: var(--muted); margin-bottom: 24px; }
+
+    .form-label {
+      font-family: var(--font-cond); font-size: .65rem;
+      font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .form-control, .form-select {
+      background: var(--ivory) !important;
+      border: 1.5px solid var(--border) !important;
+      color: var(--text) !important;
+      border-radius: var(--radius-sm) !important;
+      padding: 11px 14px !important; font-size: .87rem !important;
+      font-family: var(--font-body) !important;
+      transition: border-color var(--transition), box-shadow var(--transition) !important;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 3px rgba(184,145,74,.12) !important;
+      outline: none !important;
+    }
+    .form-control::placeholder { color: var(--muted) !important; }
+    .form-control.is-valid   { border-color: #4ade80 !important; }
+    .form-control.is-invalid { border-color: #e05252 !important; }
+
+    .val-msg { font-size: .7rem; margin-top: 4px; display: none; }
+    .val-ok  { color: #4ade80; }
+    .val-err { color: #e05252; }
+
+    /* Star rating */
+    .stars { display: flex; gap: 8px; }
+    .star  { font-size: 1.3rem; color: var(--border); cursor: pointer; transition: color var(--transition), transform var(--transition); }
+    .star:hover, .star.on { color: var(--gold); transform: scale(1.25); }
+
+    /* ============================================================
+       TOAST
+    ============================================================ */
+    .toast-container { z-index: 9998; }
+    .nx-toast {
+      background: var(--ivory) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      box-shadow: 0 8px 32px rgba(61,31,15,0.15) !important;
+      border-radius: var(--radius-md) !important;
+      min-width: 300px;
+    }
+    .nx-toast .toast-header {
+      background: transparent !important;
+      border-bottom: 1px solid var(--border) !important;
+      color: var(--mahogany) !important;
+    }
+    .toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-right: 8px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer { background: var(--mahogany); padding: 64px 0 28px; }
+    .footer-brand {
+      font-family: var(--font-display); font-size: 1.9rem;
+      font-weight: 700; letter-spacing: .18em; color: var(--ivory);
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-tagline { font-size: .78rem; color: var(--muted); margin-top: 8px; letter-spacing: .05em; }
+
+    .footer-heading {
+      font-family: var(--font-cond); font-size: .65rem;
+      font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 9px; }
+    .footer-links a {
+      color: var(--muted); text-decoration: none; font-size: .84rem;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--champagne); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      margin-top: 48px; padding-top: 24px;
+      font-size: .75rem; color: var(--muted);
+    }
+
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .85rem; text-decoration: none;
+      transition: all var(--transition);
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ============================================================
+       SCROLL-TO-TOP
+    ============================================================ */
+    #scrollTop {
+      position: fixed; bottom: 80px; right: 24px;
+      width: 44px; height: 44px;
+      background: var(--mahogany); color: var(--champagne);
+      border: 1.5px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; cursor: pointer;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .3s, transform .3s, box-shadow .3s;
+      z-index: 799; box-shadow: 0 4px 16px rgba(61,31,15,.2);
+    }
+    #scrollTop.visible { opacity: 1; transform: translateY(0); }
+    #scrollTop:hover { box-shadow: 0 8px 24px rgba(61,31,15,.35); }
+
+    /* Responsive */
+    @media(max-width:767px) {
+      .hc-main, .hc-accent, .hc-badge { display: none; }
+      .contact-info-card { margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SPLASH SCREEN
+============================================================ -->
+<div id="splash">
+  <div class="splash-mark"><i class="fa fa-bag-shopping"></i></div>
+  <div class="splash-logo-txt">NEX<span>TAG</span></div>
+  <div class="splash-sub">Luxury Purses &amp; Wallets</div>
+  <div class="splash-line"></div>
+</div>
+
+<!-- ============================================================
+     TOAST CONTAINER
+============================================================ -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="nxToast" class="toast nx-toast" role="alert" aria-atomic="true" data-bs-delay="4000">
+    <div class="toast-header">
+      <span class="toast-dot"></span>
+      <strong class="me-auto" id="toastTitle">NEXTAG</strong>
+      <small class="text-muted">now</small>
+      <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body" id="toastMsg"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     COMPARE MODAL
+============================================================ -->
+<div class="modal fade" id="compareModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa fa-scale-balanced me-2" style="color:var(--gold)"></i>Product Comparison</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="compareModalBody">
+        <p style="color:var(--muted)">Select products using the ✓ button to compare them.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     GLASSMORPHISM NAVBAR
+============================================================ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="nav-brand" href="#home">NEX<span>TAG</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fa fa-bars" style="color:var(--mahogany)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#catalog">Catalog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#collections">Collections</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Why NEXTAG</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="nav-link nav-cta" href="#catalog">
+            <i class="fa fa-bag-shopping me-1"></i> Shop Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<section id="home" style="padding: 0;">
+  <div class="hero-bg"></div>
+  <div class="container position-relative" style="z-index:1; padding-top:120px; padding-bottom:80px;">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6" data-aos="fade-right" data-aos-duration="900">
+        <div class="hero-eyebrow">New Arrivals 2026</div>
+        <h1 class="hero-headline">
+          Crafted for the<br/><em>Discerning</em><br/>Individual
+        </h1>
+        <p class="hero-sub">
+          NEXTAG curates the world's finest purses and wallets — from timeless Louis Vuitton monograms to bold Gucci statements. Discover luxury that endures.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#catalog" class="btn-primary-nx">
+            <i class="fa fa-sparkles"></i> Explore Collection
+          </a>
+          <a href="#contact" class="btn-outline-nx">
+            <i class="fa fa-location-dot"></i> Find Our Store
+          </a>
+        </div>
+
+        <!-- Hero stats row -->
+        <div class="d-flex gap-4 mt-5 pt-4" style="border-top:1px solid var(--border)">
+          <div>
+            <span style="font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--mahogany);display:block;line-height:1">8+</span>
+            <span style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Premium Brands</span>
+          </div>
+          <div>
+            <span style="font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--mahogany);display:block;line-height:1">200+</span>
+            <span style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Unique Styles</span>
+          </div>
+          <div>
+            <span style="font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--mahogany);display:block;line-height:1">15K+</span>
+            <span style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Happy Clients</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 d-none d-lg-block" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+        <div class="hero-collage">
+          <img class="hc-main"
+            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&h=600&fit=crop"
+            alt="Luxury handbag" />
+          <img class="hc-accent"
+            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=380&fit=crop"
+            alt="Premium wallet" />
+          <div class="hc-badge">
+            <span class="hc-badge-num">24/7</span>
+            <span class="hc-badge-lbl">Online Store</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CATALOG WITH BRAND FILTER
+============================================================ -->
+<section id="catalog" class="section-bg-cream">
+  <div class="container">
+
+    <div class="text-center mb-2" data-aos="fade-up">
+      <p class="eyebrow"><i class="fa fa-gem me-2"></i>Our Products</p>
+      <h2 class="section-title">Purses &amp; Wallets</h2>
+      <div class="title-rule"><div class="rule-diamond"></div></div>
+      <p style="color:var(--muted);font-size:.9rem;max-width:460px;margin:0 auto 36px">
+        Filter by your favourite brand, or browse our entire curated selection.
+      </p>
+    </div>
+
+    <!-- Brand filter buttons -->
+    <div class="brand-filter-wrap" data-aos="fade-up" data-aos-delay="80">
+      <button class="brand-btn active" data-brand="all">All Brands</button>
+      <button class="brand-btn" data-brand="louis-vuitton">Louis Vuitton</button>
+      <button class="brand-btn" data-brand="gucci">Gucci</button>
+      <button class="brand-btn" data-brand="chanel">Chanel</button>
+      <button class="brand-btn" data-brand="prada">Prada</button>
+      <button class="brand-btn" data-brand="hermes">Hermès</button>
+      <button class="brand-btn" data-brand="coach">Coach</button>
+    </div>
+
+    <!-- Products grid -->
+    <div class="row g-4" id="productsGrid">
+
+      <!-- LOUIS VUITTON 1 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="louis-vuitton" data-aos="fade-up" data-aos-delay="0">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=400&fit=crop"
+              alt="LV Neverfull" />
+            <span class="product-badge badge-new">New</span>
+            <div class="compare-check" data-id="lv1" data-name="LV Neverfull MM" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Louis Vuitton</div>
+            <div class="product-name">Neverfull MM Tote</div>
+            <p class="product-summary">The iconic Neverfull in signature Monogram canvas. Spacious, structured and endlessly versatile for every occasion.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£1,450</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
+              <span>5.0</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>In Stock</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('LV Neverfull MM')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('LV_Neverfull_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOUIS VUITTON 2 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="louis-vuitton" data-aos="fade-up" data-aos-delay="60">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=400&fit=crop"
+              alt="LV Wallet" />
+            <span class="product-badge">Classic</span>
+            <div class="compare-check" data-id="lv2" data-name="LV Slender Wallet" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Louis Vuitton</div>
+            <div class="product-name">Slender Wallet</div>
+            <p class="product-summary">Slim and refined in Taïgarama coated canvas. Multiple card slots, bill compartment and iconic LV embossed hardware.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£390</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i></span>
+              <span>4.5</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>In Stock</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('LV Slender Wallet')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('LV_Slender_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUCCI 1 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="gucci" data-aos="fade-up" data-aos-delay="120">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&h=400&fit=crop"
+              alt="Gucci Marmont" />
+            <span class="product-badge badge-sale">Sale</span>
+            <div class="compare-check" data-id="gu1" data-name="Gucci GG Marmont" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Gucci</div>
+            <div class="product-name">GG Marmont Small Bag</div>
+            <p class="product-summary">Matelassé chevron leather with the signature Double G hardware and a heart on the back lining. Effortlessly chic.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£980</span>
+              <span class="product-price-old">£1,150</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
+              <span>4.9</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>Limited</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('Gucci GG Marmont')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('Gucci_Marmont_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHANEL 1 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="chanel" data-aos="fade-up" data-aos-delay="0">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&h=400&fit=crop"
+              alt="Chanel Classic Flap" />
+            <span class="product-badge badge-new">Iconic</span>
+            <div class="compare-check" data-id="ch1" data-name="Chanel Classic Flap" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Chanel</div>
+            <div class="product-name">Classic Flap Bag</div>
+            <p class="product-summary">The eternal Chanel Classic in quilted lambskin. Gold-tone interlocking CC clasp and leather-woven chain strap — a timeless icon.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£7,200</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
+              <span>5.0</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>By Order</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('Chanel Classic Flap')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('Chanel_ClassicFlap_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRADA 1 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="prada" data-aos="fade-up" data-aos-delay="60">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop"
+              alt="Prada Saffiano" />
+            <div class="compare-check" data-id="pr1" data-name="Prada Saffiano Tote" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Prada</div>
+            <div class="product-name">Saffiano Leather Tote</div>
+            <p class="product-summary">Minimalist Saffiano leather tote with brushed-gold hardware. Roomy interior with zip pocket — effortless Italian sophistication.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£1,870</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i></span>
+              <span>4.7</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>In Stock</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('Prada Saffiano Tote')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('Prada_Saffiano_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERMÈS 1 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="hermes" data-aos="fade-up" data-aos-delay="120">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&h=400&fit=crop"
+              alt="Hermès Birkin" />
+            <span class="product-badge badge-new">Rare</span>
+            <div class="compare-check" data-id="he1" data-name="Hermès Birkin 30" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Hermès</div>
+            <div class="product-name">Birkin 30</div>
+            <p class="product-summary">Hand-stitched Togo calfskin, palladium-finish hardware. The world's most coveted bag — crafted by a single artisan over 18+ hours.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£18,500</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
+              <span>5.0</span>
+              <span style="margin-left:auto"><i class="fa fa-hourglass-half me-1"></i>Waitlist</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('Hermès Birkin 30')"><i class="fa fa-heart me-1"></i> Enquire</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('Hermes_Birkin30_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COACH 1 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="coach" data-aos="fade-up" data-aos-delay="0">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&h=400&fit=crop"
+              alt="Coach Tabby" />
+            <span class="product-badge badge-new">New</span>
+            <div class="compare-check" data-id="co1" data-name="Coach Tabby Shoulder Bag" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Coach</div>
+            <div class="product-name">Tabby Shoulder Bag 26</div>
+            <p class="product-summary">Refined pebbled leather with the reimagined Tabby turn-lock in silver. Structured yet soft — the modern American classic.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£395</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i></span>
+              <span>4.6</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>In Stock</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('Coach Tabby 26')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('Coach_Tabby_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUCCI 2 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="gucci" data-aos="fade-up" data-aos-delay="60">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1608179099564-1e5d783ef34d?w=600&h=400&fit=crop"
+              alt="Gucci Ophidia" />
+            <div class="compare-check" data-id="gu2" data-name="Gucci Ophidia Wallet" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Gucci</div>
+            <div class="product-name">Ophidia Zip-Around Wallet</div>
+            <p class="product-summary">GG Supreme canvas trimmed with smooth leather. Web stripe accent and vintage gold hardware. 12 card slots, detachable strap.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£420</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
+              <span>4.8</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>In Stock</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('Gucci Ophidia Wallet')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('Gucci_Ophidia_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRADA 2 -->
+      <div class="col-md-6 col-lg-4 product-item" data-brand="prada" data-aos="fade-up" data-aos-delay="120">
+        <div class="product-card">
+          <div class="product-card-img-wrap">
+            <img class="product-card-img"
+              src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&h=400&fit=crop"
+              alt="Prada Re-Edition" />
+            <span class="product-badge badge-sale">Sale</span>
+            <div class="compare-check" data-id="pr2" data-name="Prada Re-Edition 2005" title="Add to Compare">
+              <i class="fa fa-check"></i>
+            </div>
+          </div>
+          <div class="product-card-body">
+            <div class="product-brand">Prada</div>
+            <div class="product-name">Re-Edition 2005 Bag</div>
+            <p class="product-summary">The cult-favourite Re-Edition in Re-Nylon with Saffiano leather trim. Triangular logo plate and adjustable, detachable strap.</p>
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="product-price">£1,020</span>
+              <span class="product-price-old">£1,250</span>
+            </div>
+            <div class="product-meta">
+              <span class="product-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i></span>
+              <span>4.6</span>
+              <span style="margin-left:auto"><i class="fa fa-bag-shopping me-1"></i>In Stock</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn-card-main" onclick="addToWishlist('Prada Re-Edition 2005')"><i class="fa fa-heart me-1"></i> Wishlist</button>
+              <a class="btn-card-dl" href="#" onclick="downloadSpec('Prada_ReEdition_Specs.pdf'); return false;">
+                <i class="fa fa-file-pdf"></i> Specs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /productsGrid -->
+
+    <!-- Compare trigger -->
+    <div class="text-center mt-5" data-aos="fade-up">
+      <button class="btn-outline-nx" onclick="openCompareModal()">
+        <i class="fa fa-scale-balanced"></i> Compare Selected Products (<span id="compareCount">0</span>)
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     BENTO GRID — COLLECTIONS
+============================================================ -->
+<section id="collections" class="section-bg-parch">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow"><i class="fa fa-images me-2"></i>Curated Edits</p>
+      <h2 class="section-title">Our Collections</h2>
+      <div class="title-rule"><div class="rule-diamond"></div></div>
+    </div>
+
+    <div class="bento-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="bc bc-1">
+        <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=700&h=600&fit=crop" alt="Signature" />
+        <div class="bc-overlay">
+          <div class="bc-label bc-label-lg">Signature Totes</div>
+          <div class="bc-sub">The everyday luxury carry</div>
+        </div>
+      </div>
+      <div class="bc bc-2">
+        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=500&fit=crop" alt="Wallets" />
+        <div class="bc-overlay">
+          <div class="bc-label bc-label-lg">Premium Wallets</div>
+          <div class="bc-sub">Slim to zip-around</div>
+        </div>
+      </div>
+      <div class="bc bc-3">
+        <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500&h=280&fit=crop" alt="Evening" />
+        <div class="bc-overlay">
+          <div class="bc-label">Evening Clutches</div>
+        </div>
+      </div>
+      <div class="bc bc-4">
+        <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&h=280&fit=crop" alt="Crossbody" />
+        <div class="bc-overlay">
+          <div class="bc-label">Crossbody Bags</div>
+        </div>
+      </div>
+      <div class="bc bc-5">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=280&fit=crop" alt="Accessories" />
+        <div class="bc-overlay">
+          <div class="bc-label">Accessories</div>
+          <div class="bc-sub">Card holders & more</div>
+        </div>
+      </div>
+      <div class="bc bc-6">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900&h=280&fit=crop" alt="New Season" />
+        <div class="bc-overlay">
+          <div class="bc-label">New Season — Spring 2026</div>
+          <div class="bc-sub">Fresh arrivals from top maisons</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY NEXTAG — FEATURES STRIP
+============================================================ -->
+<section id="features" class="section-bg-dark">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow"><i class="fa fa-award me-2"></i>The NEXTAG Promise</p>
+      <h2 class="section-title section-title-light">Why Choose NEXTAG</h2>
+      <div class="title-rule title-rule-dark"><div class="rule-diamond"></div></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-pill">
+          <div class="feature-icon"><i class="fa fa-certificate"></i></div>
+          <div>
+            <div class="feature-title">100% Authentic</div>
+            <div class="feature-desc">Every product is verified and comes with an official certificate of authenticity from the original maison.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
+        <div class="feature-pill">
+          <div class="feature-icon"><i class="fa fa-truck-fast"></i></div>
+          <div>
+            <div class="feature-title">White-Glove Delivery</div>
+            <div class="feature-desc">Complimentary insured delivery with signature confirmation on all orders over £500 across the UK and EU.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
+        <div class="feature-pill">
+          <div class="feature-icon"><i class="fa fa-rotate-left"></i></div>
+          <div>
+            <div class="feature-title">30-Day Returns</div>
+            <div class="feature-desc">Shop with confidence. Return any item within 30 days for a full refund or exchange, no questions asked.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+        <div class="feature-pill">
+          <div class="feature-icon"><i class="fa fa-headset"></i></div>
+          <div>
+            <div class="feature-title">Personal Styling</div>
+            <div class="feature-desc">Our luxury stylists are available by appointment for personal shopping and product recommendations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT US
+============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow"><i class="fa fa-location-dot me-2"></i>Visit &amp; Connect</p>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="title-rule"><div class="rule-diamond"></div></div>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+
+      <!-- Info Card -->
+      <div class="col-lg-4" data-aos="fade-right">
+        <div class="contact-info-card">
+          <h3>NEXTAG</h3>
+          <p>Luxury Purses &amp; Wallets — Est. 2010</p>
+
+          <div class="ci-item">
+            <div class="ci-icon"><i class="fa fa-location-dot"></i></div>
+            <div>
+              <div class="ci-label">Head Office</div>
+              <div class="ci-value">14 Burlington Arcade<br/>Mayfair, London W1J 0QJ<br/>United Kingdom</div>
+            </div>
+          </div>
+
+          <div class="ci-item">
+            <div class="ci-icon"><i class="fa fa-phone"></i></div>
+            <div>
+              <div class="ci-label">Phone</div>
+              <div class="ci-value">
+                <a href="tel:+442074930000">+44 (0)20 7493 0000</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ci-item">
+            <div class="ci-icon"><i class="fa fa-envelope"></i></div>
+            <div>
+              <div class="ci-label">Email</div>
+              <!-- mailto: invokes local mail client as required -->
+              <div class="ci-value">
+                <a href="mailto:hello@nextag-luxury.co.uk">hello@nextag-luxury.co.uk</a><br/>
+                <a href="mailto:press@nextag-luxury.co.uk">press@nextag-luxury.co.uk</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ci-item">
+            <div class="ci-icon"><i class="fa fa-clock"></i></div>
+            <div>
+              <div class="ci-label">Store Hours</div>
+              <div class="ci-value">Mon–Sat: 10:00 – 19:00<br/>Sun: 12:00 – 17:00</div>
+            </div>
+          </div>
+
+          <div class="ci-item">
+            <div class="ci-icon"><i class="fa fa-map-location-dot"></i></div>
+            <div>
+              <div class="ci-label">Showroom</div>
+              <div class="ci-value">
+                <a href="https://maps.google.com/?q=Burlington+Arcade+London" target="_blank" rel="noopener">
+                  <i class="fa fa-arrow-up-right-from-square me-1"></i>View on Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact / Feedback Form -->
+      <div class="col-lg-8" data-aos="fade-left">
+        <div class="contact-form-card">
+          <h4>Send a Message</h4>
+          <p>Product enquiries, styling appointments, wholesale — we'd love to hear from you. All fields marked * are required.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="fName" placeholder="Alexandra Smith" required />
+                <div class="val-msg val-ok"><i class="fa fa-check me-1"></i> Perfect.</div>
+                <div class="val-msg val-err"><i class="fa fa-times me-1"></i> At least 2 characters.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-control" id="fEmail" placeholder="you@email.com" required />
+                <div class="val-msg val-ok"><i class="fa fa-check me-1"></i> Valid.</div>
+                <div class="val-msg val-err"><i class="fa fa-times me-1"></i> Enter a valid email address.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="fPhone" placeholder="+44 7000 000000" />
+                <div class="val-msg val-err"><i class="fa fa-times me-1"></i> Enter a valid number.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Subject *</label>
+                <select class="form-select" id="fSubject" required>
+                  <option value="">Choose topic…</option>
+                  <option>Product Enquiry</option>
+                  <option>Styling Appointment</option>
+                  <option>Order Support</option>
+                  <option>Wholesale / Trade</option>
+                  <option>Press &amp; Media</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message *</label>
+                <textarea class="form-control" id="fMessage" rows="5" placeholder="Tell us how we can help…" required></textarea>
+                <div class="val-msg val-ok"><i class="fa fa-check me-1"></i> Got it.</div>
+                <div class="val-msg val-err"><i class="fa fa-times me-1"></i> Please write at least 20 characters.</div>
+              </div>
+
+              <!-- Star feedback rating -->
+              <div class="col-12">
+                <label class="form-label">Rate Your Experience</label>
+                <div class="stars" id="starRow">
+                  <span class="star" data-v="1"><i class="fa fa-star"></i></span>
+                  <span class="star" data-v="2"><i class="fa fa-star"></i></span>
+                  <span class="star" data-v="3"><i class="fa fa-star"></i></span>
+                  <span class="star" data-v="4"><i class="fa fa-star"></i></span>
+                  <span class="star" data-v="5"><i class="fa fa-star"></i></span>
+                </div>
+                <input type="hidden" id="fRating" value="0" />
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="fNewsletter" style="accent-color:var(--mahogany)" />
+                  <label class="form-check-label" for="fNewsletter" style="font-size:.82rem;color:var(--muted)">
+                    Subscribe to NEXTAG's newsletter for new arrivals and exclusive offers
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-12 pt-1">
+                <button type="submit" class="btn-primary-nx">
+                  <i class="fa fa-paper-plane"></i> Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">NEX<span>TAG</span></div>
+        <p class="footer-tagline">Luxury Purses &amp; Wallets — London</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.75">
+          Curating the world's finest leather goods since 2010. Exclusively authentic. Uncompromisingly elegant.
+        </p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Brands</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="filterBrand('louis-vuitton')">Louis Vuitton</a></li>
+          <li><a href="#" onclick="filterBrand('gucci')">Gucci</a></li>
+          <li><a href="#" onclick="filterBrand('chanel')">Chanel</a></li>
+          <li><a href="#" onclick="filterBrand('prada')">Prada</a></li>
+          <li><a href="#" onclick="filterBrand('hermes')">Hermès</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#catalog">New Arrivals</a></li>
+          <li><a href="#catalog">Purses</a></li>
+          <li><a href="#catalog">Wallets</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#contact">Appointments</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Be the first to know about new arrivals and exclusive offers.</p>
+        <div class="input-group">
+          <input type="email" id="footerEmail" class="form-control" placeholder="your@email.com" />
+          <button class="btn-primary-nx" style="border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:10px 16px;" onclick="footerSub()">
+            <i class="fa fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <span>© 2026 NEXTAG Luxury Ltd. All rights reserved.</span>
+      <div class="d-flex gap-4">
+        <a href="#" style="color:var(--muted);text-decoration:none;font-size:.75rem">Privacy Policy</a>
+        <a href="#" style="color:var(--muted);text-decoration:none;font-size:.75rem">Terms &amp; Conditions</a>
+        <a href="#" style="color:var(--muted);text-decoration:none;font-size:.75rem">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- COMPARE BOTTOM BAR -->
+<div id="compareBar">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <span style="font-family:var(--font-cond);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)">
+        Comparing
+      </span>
+      <div class="compare-items" id="compareSlots"></div>
+      <div class="ms-auto d-flex gap-2 align-items-center">
+        <button class="btn-primary-nx" style="padding:9px 20px;font-size:.68rem" onclick="openCompareModal()">
+          <i class="fa fa-scale-balanced"></i> Compare Now
+        </button>
+        <button class="btn-outline-nx" style="padding:8px 16px;font-size:.68rem;color:var(--ivory);border-color:rgba(255,255,255,.2)" onclick="clearCompare()">
+          <i class="fa fa-times"></i> Clear
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+/* ============================================================
+   SPLASH — dismiss after 2.3s
+============================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hidden');
+    setTimeout(() => showToast('Welcome to NEXTAG', 'Discover luxury purses & wallets from the world\'s finest maisons.'), 800);
+  }, 2300);
+});
+
+/* ============================================================
+   AOS INIT
+============================================================ */
+AOS.init({ duration: 700, easing: 'ease-out-quart', once: true, offset: 60 });
+
+/* ============================================================
+   NAVBAR — scroll & active link (jQuery)
+============================================================ */
+$(window).on('scroll', function () {
+  const s = $(this).scrollTop();
+  // Glassmorphism shadow intensify
+  s > 50 ? $('#mainNav').addClass('scrolled') : $('#mainNav').removeClass('scrolled');
+  // Scroll-to-top
+  const btn = document.getElementById('scrollTop');
+  s > 350 ? btn.classList.add('visible') : btn.classList.remove('visible');
+  // Active nav
+  $('section[id]').each(function () {
+    const top = $(this).offset().top - 90;
+    const bot = top + $(this).outerHeight();
+    if (s >= top && s < bot) {
+      $('.navbar-nav .nav-link').removeClass('active');
+      $(`.navbar-nav .nav-link[href="#${$(this).attr('id')}"]`).addClass('active');
+    }
+  });
+});
+
+// Smooth scroll (jQuery)
+$('a[href^="#"]').on('click', function (e) {
+  const tgt = $($(this).attr('href'));
+  if (tgt.length) {
+    e.preventDefault();
+    $('html,body').animate({ scrollTop: tgt.offset().top - 80 }, 550);
+  }
+});
+
+/* ============================================================
+   BRAND FILTER — show/hide products
+============================================================ */
+function filterBrand(brand) {
+  // Update active button
+  $('.brand-btn').removeClass('active');
+  $(`.brand-btn[data-brand="${brand}"]`).addClass('active');
+
+  // Show/hide product items with animation
+  $('.product-item').each(function () {
+    const b = $(this).data('brand');
+    if (brand === 'all' || b === brand) {
+      $(this).removeClass('hidden');
+    } else {
+      $(this).addClass('hidden');
+    }
+  });
+
+  // Re-init AOS for newly visible cards
+  AOS.refresh();
+
+  const label = brand === 'all' ? 'All Products' : brand.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase());
+  showToast('Filtered', `Showing ${label}`);
+
+  // Scroll to catalog
+  $('html,body').animate({ scrollTop: $('#catalog').offset().top - 80 }, 400);
+}
+
+// Attach click events to brand buttons
+$('.brand-btn').on('click', function () {
+  filterBrand($(this).data('brand'));
+});
+
+/* ============================================================
+   COMPARE FUNCTIONALITY
+============================================================ */
+let compareList = {}; // { id: { name, brand } }
+const MAX_COMPARE = 4;
+
+// Product data for comparison table
+const productData = {
+  lv1:  { name:'LV Neverfull MM', brand:'Louis Vuitton', type:'Tote Bag', material:'Monogram Canvas', hardware:'Gold-tone', dimensions:'31×28×14 cm', price:'£1,450', origin:'France', warranty:'2 Years' },
+  lv2:  { name:'LV Slender Wallet', brand:'Louis Vuitton', type:'Wallet', material:'Taïgarama Canvas', hardware:'LV Embossed', dimensions:'10×19×1 cm', price:'£390', origin:'France', warranty:'2 Years' },
+  gu1:  { name:'Gucci GG Marmont', brand:'Gucci', type:'Shoulder Bag', material:'Matelassé Leather', hardware:'Double G Gold', dimensions:'26×15×7 cm', price:'£980', origin:'Italy', warranty:'2 Years' },
+  gu2:  { name:'Gucci Ophidia Wallet', brand:'Gucci', type:'Wallet', material:'GG Supreme Canvas', hardware:'Vintage Gold', dimensions:'9.5×19.5×3 cm', price:'£420', origin:'Italy', warranty:'1 Year' },
+  ch1:  { name:'Chanel Classic Flap', brand:'Chanel', type:'Shoulder Bag', material:'Quilted Lambskin', hardware:'Interlocking CC Gold', dimensions:'25.5×15.5×6.5 cm', price:'£7,200', origin:'France', warranty:'3 Years' },
+  pr1:  { name:'Prada Saffiano Tote', brand:'Prada', type:'Tote Bag', material:'Saffiano Leather', hardware:'Brushed Gold', dimensions:'40×30×11 cm', price:'£1,870', origin:'Italy', warranty:'2 Years' },
+  pr2:  { name:'Prada Re-Edition 2005', brand:'Prada', type:'Shoulder Bag', material:'Re-Nylon + Saffiano', hardware:'Silver', dimensions:'22×17×8 cm', price:'£1,020', origin:'Italy', warranty:'2 Years' },
+  he1:  { name:'Hermès Birkin 30', brand:'Hermès', type:'Handbag', material:'Togo Calfskin', hardware:'Palladium', dimensions:'30×22×16 cm', price:'£18,500', origin:'France', warranty:'Lifetime' },
+  co1:  { name:'Coach Tabby 26', brand:'Coach', type:'Shoulder Bag', material:'Pebbled Leather', hardware:'Silver Tabby Lock', dimensions:'26×18×8 cm', price:'£395', origin:'USA', warranty:'1 Year' },
+};
+
+$('.compare-check').on('click', function () {
+  const id   = $(this).data('id');
+  const name = $(this).data('name');
+
+  if ($(this).hasClass('checked')) {
+    // Deselect
+    $(this).removeClass('checked');
+    delete compareList[id];
+  } else {
+    // Limit
+    if (Object.keys(compareList).length >= MAX_COMPARE) {
+      showToast('Compare Limit', `You can compare up to ${MAX_COMPARE} products at once.`, true);
+      return;
+    }
+    $(this).addClass('checked');
+    compareList[id] = name;
+    showToast('Added to Compare', `"${name}" added. Select more to compare.`);
+  }
+  updateCompareBar();
+});
+
+function updateCompareBar() {
+  const count = Object.keys(compareList).length;
+  $('#compareCount').text(count);
+
+  if (count === 0) {
+    $('#compareBar').removeClass('visible');
+    return;
+  }
+  $('#compareBar').addClass('visible');
+
+  // Rebuild slots
+  const $slots = $('#compareSlots').empty();
+  Object.entries(compareList).forEach(([id, name]) => {
+    $slots.append(`
+      <div class="compare-slot filled">
+        <i class="fa fa-bag-shopping" style="color:var(--gold)"></i>
+        <span>${name}</span>
+        <span class="remove-compare" onclick="removeFromCompare('${id}')"><i class="fa fa-times"></i></span>
+      </div>`);
+  });
+  // Empty slots up to 4
+  for (let i = count; i < 2; i++) {
+    $slots.append(`<div class="compare-slot"><i class="fa fa-plus"></i> Add product</div>`);
+  }
+}
+
+function removeFromCompare(id) {
+  delete compareList[id];
+  $(`.compare-check[data-id="${id}"]`).removeClass('checked');
+  updateCompareBar();
+}
+
+function clearCompare() {
+  compareList = {};
+  $('.compare-check').removeClass('checked');
+  updateCompareBar();
+}
+
+function openCompareModal() {
+  const ids = Object.keys(compareList);
+  if (ids.length < 2) {
+    showToast('Compare', 'Please select at least 2 products to compare.', true);
+    return;
+  }
+  // Build comparison table
+  const fields = ['brand','type','material','hardware','dimensions','price','origin','warranty'];
+  const labels = ['Brand','Type','Material','Hardware','Dimensions','Price','Origin','Warranty'];
+
+  let html = `<div class="table-responsive"><table class="compare-table"><thead><tr>
+    <th class="row-label">Feature</th>`;
+  ids.forEach(id => {
+    const p = productData[id];
+    html += `<th>${p ? p.name : id}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  fields.forEach((f, i) => {
+    html += `<tr><td class="row-label">${labels[i]}</td>`;
+    ids.forEach(id => {
+      const p = productData[id];
+      html += `<td>${p ? p[f] : '—'}</td>`;
+    });
+    html += `</tr>`;
+  });
+  html += `</tbody></table></div>`;
+
+  document.getElementById('compareModalBody').innerHTML = html;
+  new bootstrap.Modal(document.getElementById('compareModal')).show();
+}
+
+/* ============================================================
+   WISHLIST MICRO-INTERACTION
+============================================================ */
+function addToWishlist(name) {
+  showToast('Wishlist', `"${name}" has been saved to your wishlist. ♥`);
+}
+
+/* ============================================================
+   DOWNLOAD SPEC (simulated)
+============================================================ */
+function downloadSpec(filename) {
+  showToast('Download Spec', `Downloading ${filename} — detailed product specification document.`);
+  // In production: window.open('/specs/' + filename, '_blank');
+}
+
+/* ============================================================
+   STAR RATING (jQuery)
+============================================================ */
+$('#starRow .star').on('click', function () {
+  const v = parseInt($(this).data('v'));
+  $('#fRating').val(v);
+  $('#starRow .star').each(function () {
+    $(this).toggleClass('on', parseInt($(this).data('v')) <= v);
+  });
+  showToast('Rating', `You gave us ${v} star${v > 1 ? 's' : ''}. Thank you!`);
+});
+
+$('#starRow .star').on('mouseenter', function () {
+  const v = parseInt($(this).data('v'));
+  $('#starRow .star').each(function () {
+    $(this).css('color', parseInt($(this).data('v')) <= v ? 'var(--gold)' : '');
+  });
+}).on('mouseleave', function () {
+  const cur = parseInt($('#fRating').val());
+  $('#starRow .star').each(function () {
+    $(this).css('color', parseInt($(this).data('v')) <= cur ? 'var(--gold)' : '');
+  });
+});
+
+/* ============================================================
+   FORM VALIDATION — Regex-based real-time (Vanilla JS)
+============================================================ */
+const rules = {
+  fName:    { rx: /^.{2,}$/,                    msgs: ['Perfect.', 'At least 2 characters.'] },
+  fEmail:   { rx: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, msgs: ['Valid.', 'Enter a valid email address.'] },
+  fPhone:   { rx: /^[\d\s\-()+]{7,20}$/,         msgs: ['Valid.', 'Enter a valid number.'] },
+  fMessage: { rx: /^[\s\S]{20,}$/,              msgs: ['Got it.', 'Please write at least 20 characters.'] },
+};
+
+function validateField(id) {
+  const el = document.getElementById(id);
+  if (!el) return true;
+  const rule = rules[id];
+  if (!rule) return true;
+  const v = el.value.trim();
+  // Optional phone
+  if (id === 'fPhone' && v === '') {
+    el.classList.remove('is-valid','is-invalid');
+    el.parentElement.querySelectorAll('.val-msg').forEach(m => m.style.display = 'none');
+    return true;
+  }
+  const ok = rule.rx.test(v);
+  el.classList.toggle('is-valid', ok);
+  el.classList.toggle('is-invalid', !ok);
+  const msgs = el.parentElement.querySelectorAll('.val-msg');
+  msgs.forEach((m, i) => m.style.display = (i===0 && ok)||(i===1 && !ok) ? 'block' : 'none');
+  return ok;
+}
+
+['fName','fEmail','fPhone','fMessage'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener('input', () => validateField(id));
+    el.addEventListener('blur',  () => validateField(id));
+  }
+});
+
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  let ok = true;
+  ['fName','fEmail','fMessage'].forEach(id => { if (!validateField(id)) ok = false; });
+  if (!document.getElementById('fSubject').value) {
+    document.getElementById('fSubject').classList.add('is-invalid');
+    ok = false;
+  } else {
+    document.getElementById('fSubject').classList.remove('is-invalid');
+  }
+  if (ok) {
+    const nl = document.getElementById('fNewsletter').checked;
+    showToast('Message Sent ✓', nl ? 'Thank you! We\'ll be in touch, and you\'re now subscribed.' : 'Thank you! We\'ll respond within one business day.');
+    this.reset();
+    document.querySelectorAll('#contactForm .form-control, #contactForm .form-select')
+      .forEach(el => el.classList.remove('is-valid','is-invalid'));
+    document.querySelectorAll('#contactForm .val-msg').forEach(m => m.style.display='none');
+    document.querySelectorAll('#starRow .star').forEach(s => { s.classList.remove('on'); s.style.color=''; });
+    document.getElementById('fRating').value = '0';
+  } else {
+    showToast('Check Your Form', 'Please fill in all required fields correctly.', true);
+  }
+});
+
+/* ============================================================
+   FOOTER NEWSLETTER
+============================================================ */
+function footerSub() {
+  const v = document.getElementById('footerEmail').value.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+    showToast('Subscribed!', `${v} has been added to our list.`);
+    document.getElementById('footerEmail').value = '';
+  } else {
+    showToast('Invalid Email', 'Please enter a valid email address.', true);
+  }
+}
+
+/* ============================================================
+   TOAST HELPER
+============================================================ */
+function showToast(title, msg, isErr = false) {
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent   = msg;
+  document.querySelector('#nxToast .toast-dot').style.background = isErr ? '#e05252' : 'var(--gold)';
+  bootstrap.Toast.getOrCreateInstance(document.getElementById('nxToast')).show();
+}
+</script>
+</body>
+</html>
